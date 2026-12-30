@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CompanyPicker } from "@/components/admin/records";
 import { Card } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth";
@@ -36,6 +37,7 @@ export default async function LeavesPage({ searchParams }: { searchParams: Promi
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">Leaves</h1>
+      <Link href="/leaves/balances" className="inline-block text-sm text-violet-400">Leave balances →</Link>
       <CompanyPicker companies={companies} org={orgId} />
       {params.error && <p role="alert" className="text-red-400">{params.error}</p>}
       {params.ok && <p role="status" className="text-emerald-400">Saved.</p>}

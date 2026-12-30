@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buildReport, type ReportParams } from "@/lib/reports";
 
 const input = "rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm";
@@ -18,6 +19,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">Attendance reports</h1>
+      <Link href="/attendance/corrections" className="inline-block text-sm text-violet-400">Correction requests →</Link>
       <form className="flex flex-wrap gap-2">
         {r.companies.length > 0 && select("org", r.orgId, r.companies, "Company")}
         {select("view", r.view, [{ id: "daily", name: "Daily" }, { id: "monthly", name: "Monthly" }], "Report type")}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CheckInCard } from "@/components/dashboard/check-in-card";
 import { Card } from "@/components/ui/card";
 import { buildMonth, dayLabel, daysInMonth, hours, type DayKind } from "@/lib/attendance";
@@ -43,6 +44,7 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">Attendance</h1>
+      <Link href="/attendance/corrections" className="inline-block text-sm text-violet-400">Corrections →</Link>
       <CheckInCard checkIn={todayLog.data?.check_in_at ?? null} checkOut={todayLog.data?.check_out_at ?? null}
         minutes={todayLog.data?.working_minutes ?? 0} timezone={timezone} />
       <form className="flex gap-2">

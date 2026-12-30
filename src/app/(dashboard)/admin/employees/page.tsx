@@ -25,6 +25,8 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Pr
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Employees</h1>
+        <Link href={`/admin/employees/import?org=${orgId}`} className="ml-auto text-sm text-violet-400">Import CSV</Link>
+        <Link href={`/admin/activity?org=${orgId}`} className="text-sm text-violet-400">Activity log</Link>
         <Link href={`/admin/employees/new?org=${orgId}`} className="rounded-lg bg-violet-600 px-4 py-2 text-sm">Add person</Link>
       </div>
       <form className="flex flex-wrap gap-2">

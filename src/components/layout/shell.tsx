@@ -9,6 +9,7 @@ import { useState, type ReactNode } from "react";
 import { logout } from "@/app/(auth)/actions";
 import { cn, roleLabel } from "@/lib/utils";
 import type { UserRole } from "@/types/database";
+import { Alerts } from "./alerts";
 
 const all: UserRole[] = ["super_admin", "admin", "hr", "manager", "employee"];
 const staff: UserRole[] = ["super_admin", "admin", "hr"];
@@ -29,7 +30,7 @@ const links = [
   { href: "/profile", label: "Profile", icon: User, roles: all },
 ];
 
-export function Shell({ name, role, children }: { name: string; role: UserRole; children: ReactNode }) {
+export function Shell({ id, name, role, children }: { id: string; name: string; role: UserRole; children: ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -55,7 +56,8 @@ export function Shell({ name, role, children }: { name: string; role: UserRole; 
 
       <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-slate-800 bg-[#0B0F19]/80 px-4 backdrop-blur">
         <button aria-label="Open menu" onClick={() => setOpen(true)} className="lg:hidden"><Menu /></button>
-        <div className="ml-auto text-right leading-tight">
+        <div className="ml-auto"><Alerts userId={id} /></div>
+        <div className="text-right leading-tight">
           <p className="text-sm font-medium">{name}</p>
           <p className="text-xs text-slate-400">{roleLabel(role)}</p>
         </div>

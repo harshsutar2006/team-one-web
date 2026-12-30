@@ -9,5 +9,6 @@ export async function toggleAttendance(kind: "in" | "out"): Promise<{ error?: st
   const { error } = await supabase.rpc(kind === "in" ? "check_in" : "check_out");
   if (error) return { error: error.message };
   revalidatePath("/");
+  revalidatePath("/attendance");
   return {};
 }
